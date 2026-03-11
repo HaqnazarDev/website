@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zafar Academy — O'quv Markazi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F5F0E8;
+      --dark: #1A1208;
+      --amber: #C9882A;
+      --amber-light: #E8B96A;
+      --rust: #8B3E1F;
+      --sage: #4A6741;
+      --text: #2C2009;
+      --muted: #8A7A60;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 6vw;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,136,42,0.18);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(26,18,8,.10); }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--dark);
+      letter-spacing: -.5px;
+      text-decoration: none;
+    }
+    .logo span { color: var(--amber); }
+
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: .92rem; font-weight: 500;
+      color: var(--muted); letter-spacing: .3px;
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1.5px; background: var(--amber);
+      transform: scaleX(0); transition: transform .25s;
+    }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      background: var(--amber); color: #fff;
+      padding: .6rem 1.4rem; border-radius: 50px;
+      font-weight: 600; font-size: .88rem;
+      text-decoration: none; letter-spacing: .3px;
+      transition: background .25s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--rust); transform: translateY(-1px); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; border: none; background: none; padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 2px; background: var(--dark);
+      transition: all .3s; display: block;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 0 6vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 50%, rgba(201,136,42,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 15% 80%, rgba(139,62,31,.08) 0%, transparent 55%);
+    }
+
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      width: 100%; position: relative; z-index: 1;
+      padding-top: 5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(201,136,42,.12); border: 1px solid rgba(201,136,42,.3);
+      color: var(--amber); font-size: .8rem; font-weight: 600;
+      padding: .35rem .9rem; border-radius: 50px;
+      letter-spacing: .8px; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeDown .8s ease both;
+    }
+    .hero-badge::before { content: '✦'; font-size: .7rem; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      font-weight: 900; line-height: 1.08;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      animation: fadeUp .9s .1s ease both;
+    }
+    h1 em { color: var(--amber); font-style: normal; }
+
+    .hero-desc {
+      font-size: 1.08rem; color: var(--muted);
+      line-height: 1.75; max-width: 440px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp .9s .2s ease both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .9s .3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--amber); color: #fff;
+      padding: .85rem 2rem; border-radius: 50px;
+      font-weight: 600; font-size: .95rem;
+      text-decoration: none; letter-spacing: .3px;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 4px 20px rgba(201,136,42,.35);
+    }
+    .btn-primary:hover {
+      background: var(--rust);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(139,62,31,.35);
+    }
+
+    .btn-ghost {
+      border: 1.5px solid rgba(201,136,42,.4);
+      color: var(--amber); padding: .85rem 2rem; border-radius: 50px;
+      font-weight: 600; font-size: .95rem;
+      text-decoration: none; letter-spacing: .3px;
+      transition: border-color .25s, background .25s, transform .2s;
+    }
+    .btn-ghost:hover {
+      background: rgba(201,136,42,.08);
+      border-color: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+      animation: fadeUp .9s .4s ease both;
+    }
+    .stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--dark);
+    }
+    .stat-val span { color: var(--amber); }
+    .stat-label { font-size: .8rem; color: var(--muted); letter-spacing: .5px; margin-top: .1rem; }
+
+    /* Hero illustration */
+    .hero-visual {
+      position: relative;
+      animation: fadeLeft 1s .2s ease both;
+    }
+    .hero-card-main {
+      background: var(--dark);
+      border-radius: 24px;
+      padding: 2.5rem;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card-main::before {
+      content: '';
+      position: absolute; top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(201,136,42,.35) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .card-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .card-subject {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; margin-bottom: .5rem;
+    }
+    .card-detail { font-size: .85rem; color: rgba(255,255,255,.6); margin-bottom: 1.5rem; }
+    .card-progress-bar {
+      height: 4px; background: rgba(255,255,255,.15); border-radius: 4px;
+      margin-bottom: .4rem; overflow: hidden;
+    }
+    .card-progress-fill {
+      height: 100%; background: var(--amber-light); border-radius: 4px;
+      width: 72%; animation: progressIn 1.5s 1s ease both;
+    }
+    .card-progress-text { font-size: .78rem; color: rgba(255,255,255,.5); }
+
+    .floating-cards {
+      position: absolute;
+    }
+    .fc1 {
+      top: -24px; right: -28px;
+      background: #fff; border-radius: 16px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 8px 32px rgba(26,18,8,.15);
+      width: 160px;
+      animation: float 3s ease-in-out infinite;
+    }
+    .fc2 {
+      bottom: -28px; left: -28px;
+      background: var(--sage); border-radius: 16px;
+      padding: 1rem 1.2rem;
+      color: #fff;
+      box-shadow: 0 8px 32px rgba(74,103,65,.3);
+      width: 155px;
+      animation: float 3.5s 1s ease-in-out infinite;
+    }
+    .fc-emoji { font-size: 1.4rem; margin-bottom: .3rem; }
+    .fc-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--dark);
+    }
+    .fc2 .fc-val { color: #fff; }
+    .fc-sub { font-size: .72rem; color: var(--muted); margin-top: .1rem; }
+    .fc2 .fc-sub { color: rgba(255,255,255,.7); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 7rem 6vw; }
+    .section-label {
+      display: inline-block;
+      font-size: .78rem; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900; color: var(--dark); line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .section-desc { font-size: 1rem; color: var(--muted); max-width: 520px; line-height: 1.7; }
+
+    /* ── COURSES ── */
+    #kurslar { background: var(--dark); }
+    #kurslar .section-label { color: var(--amber-light); }
+    #kurslar .section-title { color: #fff; }
+    #kurslar .section-desc { color: rgba(255,255,255,.5); }
+
+    .courses-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; gap: 2rem; margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .course-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px; padding: 2rem;
+      transition: transform .3s, border-color .3s, background .3s;
+      cursor: pointer;
+      position: relative; overflow: hidden;
+    }
+    .course-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px; background: var(--amber);
+      transform: scaleX(0); transition: transform .3s;
+      transform-origin: left;
+    }
+    .course-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,136,42,.3);
+      background: rgba(255,255,255,.08);
+    }
+    .course-card:hover::after { transform: scaleX(1); }
+
+    .course-emoji { font-size: 2.4rem; margin-bottom: 1.2rem; }
+    .course-tag {
+      display: inline-block;
+      font-size: .7rem; font-weight: 600; letter-spacing: .8px;
+      text-transform: uppercase; color: var(--amber-light);
+      background: rgba(201,136,42,.15); border-radius: 50px;
+      padding: .25rem .7rem; margin-bottom: .8rem;
+    }
+    .course-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700; color: #fff;
+      margin-bottom: .6rem; line-height: 1.3;
+    }
+    .course-desc { font-size: .88rem; color: rgba(255,255,255,.5); line-height: 1.6; margin-bottom: 1.5rem; }
+    .course-meta {
+      display: flex; gap: 1.2rem; align-items: center;
+      font-size: .8rem; color: rgba(255,255,255,.4);
+    }
+    .course-meta span { display: flex; align-items: center; gap: .3rem; }
+
+    /* ── WHY US ── */
+    #nega-biz .inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .features-list { display: flex; flex-direction: column; gap: 1.8rem; margin-top: 2.5rem; }
+    .feature-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .feature-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: rgba(201,136,42,.12);
+      border: 1px solid rgba(201,136,42,.2);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .feature-title { font-weight: 600; color: var(--dark); margin-bottom: .3rem; }
+    .feature-desc { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+    .why-visual {
+      background: var(--dark); border-radius: 28px;
+      padding: 2.5rem; position: relative; overflow: hidden;
+    }
+    .why-visual::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(201,136,42,.2) 0%, transparent 70%);
+    }
+    .why-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: #fff;
+      line-height: 1.5; margin-bottom: 2rem; position: relative; z-index: 1;
+    }
+    .why-quote::before {
+      content: '"'; font-size: 5rem; color: var(--amber); opacity: .3;
+      position: absolute; top: -1.5rem; left: -1rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .why-author { display: flex; align-items: center; gap: 1rem; position: relative; z-index: 1; }
+    .author-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--amber); display: flex; align-items: center;
+      justify-content: center; font-size: 1.3rem;
+    }
+    .author-name { font-weight: 600; color: #fff; font-size: .92rem; }
+    .author-role { font-size: .8rem; color: rgba(255,255,255,.5); }
+    .rating-row { display: flex; gap: .2rem; margin-top: .3rem; }
+    .star { color: var(--amber-light); font-size: .9rem; }
+
+    .mini-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: rgba(255,255,255,.08); border-radius: 16px;
+      overflow: hidden; margin-top: 2rem; position: relative; z-index: 1;
+    }
+    .mini-stat {
+      background: rgba(255,255,255,.04); padding: 1.2rem 1.5rem;
+      text-align: center;
+    }
+    .mini-stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900; color: var(--amber-light);
+    }
+    .mini-stat-label { font-size: .75rem; color: rgba(255,255,255,.4); margin-top: .2rem; }
+
+    /* ── TEACHERS ── */
+    #o-qituvchilar { background: #EEE8DC; }
+    .teachers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .teacher-card {
+      background: var(--cream); border-radius: 20px;
+      padding: 2rem 1.5rem; text-align: center;
+      transition: transform .3s, box-shadow .3s;
+      border: 1px solid rgba(201,136,42,.12);
+    }
+    .teacher-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(26,18,8,.1);
+    }
+    .teacher-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber), var(--rust));
+      margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .teacher-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: .3rem;
+    }
+    .teacher-subject { font-size: .82rem; color: var(--amber); font-weight: 600; margin-bottom: .6rem; }
+    .teacher-bio { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── SCHEDULE ── */
+    #jadval { }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .schedule-day {
+      border: 1.5px solid rgba(201,136,42,.2);
+      border-radius: 20px; overflow: hidden;
+    }
+    .day-header {
+      background: var(--amber); color: #fff;
+      padding: 1rem 1.5rem;
+      font-weight: 700; font-size: .95rem; letter-spacing: .3px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .day-count {
+      background: rgba(255,255,255,.25); border-radius: 50px;
+      padding: .2rem .65rem; font-size: .75rem;
+    }
+    .schedule-item {
+      padding: 1rem 1.5rem; border-bottom: 1px solid rgba(201,136,42,.1);
+      display: flex; gap: 1rem; align-items: center;
+    }
+    .schedule-item:last-child { border-bottom: none; }
+    .sched-time {
+      font-size: .78rem; font-weight: 700; color: var(--amber);
+      min-width: 80px;
+    }
+    .sched-course { font-weight: 600; font-size: .88rem; color: var(--dark); }
+    .sched-room { font-size: .76rem; color: var(--muted); margin-top: .15rem; }
+
+    /* ── CONTACT ── */
+    #aloqa { background: var(--dark); }
+    #aloqa .section-title { color: #fff; }
+    #aloqa .section-label { color: var(--amber-light); }
+    #aloqa .section-desc { color: rgba(255,255,255,.5); }
+
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; margin-top: 4rem; align-items: start;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group label {
+      display: block; font-size: .82rem; font-weight: 600;
+      color: rgba(255,255,255,.6); letter-spacing: .4px; margin-bottom: .5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,.06);
+      border: 1.5px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: .85rem 1rem;
+      color: #fff; font-family: 'DM Sans', sans-serif;
+      font-size: .92rem; outline: none;
+      transition: border-color .25s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,.25); }
+    .form-group select option { background: var(--dark); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--amber); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .btn-submit {
+      background: var(--amber); color: #fff;
+      border: none; padding: 1rem 2.5rem;
+      border-radius: 50px; font-family: 'DM Sans', sans-serif;
+      font-weight: 700; font-size: .95rem; cursor: pointer;
+      letter-spacing: .3px;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 4px 20px rgba(201,136,42,.35);
+      align-self: flex-start;
+    }
+    .btn-submit:hover {
+      background: var(--rust); transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(139,62,31,.4);
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .contact-icon {
+      width: 50px; height: 50px; flex-shrink: 0;
+      background: rgba(201,136,42,.15);
+      border: 1px solid rgba(201,136,42,.25);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .contact-label { font-size: .8rem; color: rgba(255,255,255,.4); letter-spacing: .5px; text-transform: uppercase; margin-bottom: .3rem; }
+    .contact-value { font-weight: 600; color: #fff; font-size: .95rem; }
+    .contact-sub { font-size: .82rem; color: rgba(255,255,255,.4); margin-top: .15rem; }
+
+    .social-links { display: flex; gap: .8rem; margin-top: 1rem; }
+    .social-btn {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; text-decoration: none;
+      transition: background .25s, border-color .25s, transform .2s;
+    }
+    .social-btn:hover {
+      background: rgba(201,136,42,.2);
+      border-color: rgba(201,136,42,.4);
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0F0B04;
+      padding: 2.5rem 6vw;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem; flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    footer .logo { font-size: 1.2rem; }
+    footer p { font-size: .82rem; color: rgba(255,255,255,.3); }
+
+    /* ── MOBILE NAV ── */
+    .mobile-menu {
+      display: none; flex-direction: column;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream); z-index: 200;
+      padding: 5rem 6vw 3rem;
+      gap: 1.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1.3rem; font-family: 'Playfair Display', serif;
+      font-weight: 700; color: var(--dark); text-decoration: none;
+      border-bottom: 1px solid rgba(201,136,42,.15); padding-bottom: 1rem;
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--amber); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 6vw;
+      background: none; border: none; font-size: 1.8rem;
+      cursor: pointer; color: var(--dark);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+    @keyframes progressIn {
+      from { width: 0; }
+      to   { width: 72%; }
+    }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 3rem; padding-top: 6rem; }
+      .hero-visual { max-width: 460px; }
+      #nega-biz .inner { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      section { padding: 5rem 5vw; }
+      .courses-header { flex-direction: column; align-items: flex-start; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+
+      .hero-stats { gap: 1.5rem; }
+      .fc1, .fc2 { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-ghost { text-align: center; }
+      .mini-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">Zafar<span>Academy</span></a>
+  <ul class="nav-links">
+    <li><a href="#kurslar">Kurslar</a></li>
+    <li><a href="#nega-biz">Nima uchun biz</a></li>
+    <li><a href="#o-qituvchilar">O'qituvchilar</a></li>
+    <li><a href="#jadval">Jadval</a></li>
+    <li><a href="#aloqa">Aloqa</a></li>
+  </ul>
+  <a href="#aloqa" class="nav-cta">Ro'yxatdan o'tish</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#kurslar" class="mob-link">Kurslar</a>
+  <a href="#nega-biz" class="mob-link">Nima uchun biz</a>
+  <a href="#o-qituvchilar" class="mob-link">O'qituvchilar</a>
+  <a href="#jadval" class="mob-link">Jadval</a>
+  <a href="#aloqa" class="mob-link">Aloqa</a>
+  <a href="#aloqa" class="btn-primary" style="text-align:center;margin-top:1rem">Ro'yxatdan o'tish</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="bosh">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-badge">Toshkent · 2018 yildan</div>
+      <h1>Bilim — <em>kelajak</em>ingizning kaliti</h1>
+      <p class="hero-desc">Zamonaviy o'quv metodlari va tajribali o'qituvchilar bilan ingliz tili, matematika va dasturlashni o'rganing. Maqsadingizga birga erishamiz.</p>
+      <div class="hero-actions">
+        <a href="#kurslar" class="btn-primary">Kurslarni ko'rish</a>
+        <a href="#aloqa" class="btn-ghost">Bepul sinov darsi</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-val">1200<span>+</span></div>
+          <div class="stat-label">Bitiruvchilar</div>
+        </div>
+        <div>
+          <div class="stat-val">18<span>+</span></div>
+          <div class="stat-label">Kurslar</div>
+        </div>
+        <div>
+          <div class="stat-val">96<span>%</span></div>
+          <div class="stat-label">Muvaffaqiyat</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="card-icon">📚</div>
+        <div class="card-subject">IELTS Tayyorgarlik</div>
+        <div class="card-detail">Intensive · 3 oy kurs</div>
+        <div class="card-progress-bar"><div class="card-progress-fill"></div></div>
+        <div class="card-progress-text">72% — Dars jarayoni</div>
+      </div>
+
+      <div class="floating-cards">
+        <div class="fc1">
+          <div class="fc-emoji">🏆</div>
+          <div class="fc-val">4.9/5</div>
+          <div class="fc-sub">O'rtacha baho</div>
+        </div>
+        <div class="fc2">
+          <div class="fc-emoji">🎓</div>
+          <div class="fc-val">340+</div>
+          <div class="fc-sub">Faol talabalar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="kurslar">
+  <div class="courses-header">
+    <div>
+      <span class="section-label">Ta'lim yo'nalishlari</span>
+      <h2 class="section-title" style="color:#fff">Bizning kurslar</h2>
+      <p class="section-desc">Har bir talabaning maqsadi va darajasiga mos kurslar</p>
+    </div>
+    <a href="#aloqa" class="btn-ghost" style="white-space:nowrap">Barcha kurslar →</a>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card reveal">
+      <div class="course-emoji">🇬🇧</div>
+      <div class="course-tag">Til ta'limi</div>
+      <div class="course-name">Ingliz tili (A1–C1)</div>
+      <div class="course-desc">Boshlang'ichdan yuqori darajagacha tizimli ingliz tili kursi. Grammatika, so'zlashuv va yozuv.</div>
+      <div class="course-meta">
+        <span>⏱ 3–6 oy</span>
+        <span>👥 8–12 kishi</span>
+        <span>📍 Onlayn/Oflayn</span>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-emoji">📝</div>
+      <div class="course-tag">Imtihon</div>
+      <div class="course-name">IELTS / TOEFL Tayyorgarlik</div>
+      <div class="course-desc">Xalqaro imtihonlarga intensiv tayyorgarlik. Mock testlar va individual coaching.</div>
+      <div class="course-meta">
+        <span>⏱ 2–4 oy</span>
+        <span>👥 6–10 kishi</span>
+        <span>⭐ 7.0+ kafolat</span>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-emoji">🧮</div>
+      <div class="course-tag">Aniq fanlar</div>
+      <div class="course-name">Matematika (Maktab & DTM)</div>
+      <div class="course-desc">Algebra, geometriya, trigonometriya. DTM va olimpiada masalalarini yechish usullari.</div>
+      <div class="course-meta">
+        <span>⏱ 6–9 oy</span>
+        <span>👥 4–8 kishi</span>
+        <span>📊 92% DTM ball</span>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-emoji">💻</div>
+      <div class="course-tag">IT ta'lim</div>
+      <div class="course-name">Web Dasturlash (Frontend)</div>
+      <div class="course-desc">HTML, CSS, JavaScript va React asosida zamonaviy web-saytlar yaratishni o'rganing.</div>
+      <div class="course-meta">
+        <span>⏱ 6 oy</span>
+        <span>👥 6–10 kishi</span>
+        <span>🚀 Portfolio</span>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-emoji">🔬</div>
+      <div class="course-tag">Aniq fanlar</div>
+      <div class="course-name">Fizika (10–11 sinf)</div>
+      <div class="course-desc">Mexanika, elektr, optika va atom fizikasi. DTM va xalqaro olimpiadaga tayyorgarlik.</div>
+      <div class="course-meta">
+        <span>⏱ 9 oy</span>
+        <span>👥 4–8 kishi</span>
+        <span>🏅 Olimpiada</span>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-emoji">🎨</div>
+      <div class="course-tag">Ijodiy fanlar</div>
+      <div class="course-name">Grafik Dizayn (Figma, AI)</div>
+      <div class="course-desc">UI/UX dizayn asoslari, Figma va Adobe Illustrator bilan professional dizayn yaratish.</div>
+      <div class="course-meta">
+        <span>⏱ 4 oy</span>
+        <span>👥 6–10 kishi</span>
+        <span>💼 Portfolio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="nega-biz">
+  <div class="inner">
+    <div>
+      <span class="section-label">Nima uchun Zafar Academy</span>
+      <h2 class="section-title">Biz farq qilamiz</h2>
+      <p class="section-desc">O'quvchilarimizning muvaffaqiyati — bizning eng katta yutuqimiz. Shuning uchun har bir darsni e'tibor bilan loyihalashtiramiz.</p>
+
+      <div class="features-list">
+        <div class="feature-item reveal">
+          <div class="feature-icon">👨‍🏫</div>
+          <div>
+            <div class="feature-title">Malakali o'qituvchilar</div>
+            <div class="feature-desc">Barcha ustozlarimiz xalqaro sertifikatlarga ega va 5+ yillik tajribali pedagoglar.</div>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">📊</div>
+          <div>
+            <div class="feature-title">Individual yondashuv</div>
+            <div class="feature-desc">Har bir o'quvchi uchun shaxsiy rivojlanish rejasi tuziladi va doimiy kuzatiladi.</div>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">🏆</div>
+          <div>
+            <div class="feature-title">Natija kafolati</div>
+            <div class="feature-desc">Agar kurs davomida maqsadga erishmagan bo'lsangiz, qayta o'qish imkoniyati bepul.</div>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">🕐</div>
+          <div>
+            <div class="feature-title">Qulay jadval</div>
+            <div class="feature-desc">Ertalab, kechqurun va dam olish kunlari bo'ladigan dars vaqtlarini tanlash imkoniyati.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual reveal">
+      <div class="why-quote">
+        Zafar Academy'da o'qib, IELTS dan 7.5 ball oldim. O'qituvchilar juda professional va mehr-muhabbatli edi.
+      </div>
+      <div class="why-author">
+        <div class="author-avatar">😊</div>
+        <div>
+          <div class="author-name">Nilufar Rashidova</div>
+          <div class="author-role">IELTS kurs bitiruvchisi · 2024</div>
+          <div class="rating-row">
+            <span class="star">★</span><span class="star">★</span>
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+        </div>
+      </div>
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <div class="mini-stat-val">7.5</div>
+          <div class="mini-stat-label">O'rtacha IELTS</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val">96%</div>
+          <div class="mini-stat-label">DTM maqsad bali</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val">48</div>
+          <div class="mini-stat-label">Olimpiada g'olimi</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val">200+</div>
+          <div class="mini-stat-label">Chet el talabasi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section id="o-qituvchilar">
+  <div style="text-align:center; max-width: 520px; margin: 0 auto;">
+    <span class="section-label">Jamoamiz</span>
+    <h2 class="section-title">Bizning o'qituvchilar</h2>
+    <p class="section-desc" style="margin:0 auto">Tajribali va sertifikatlangan mutaxassislar jamoasi</p>
+  </div>
+  <div class="teachers-grid">
+    <div class="teacher-card reveal">
+      <div class="teacher-avatar">👩‍🎓</div>
+      <div class="teacher-name">Malika Yusupova</div>
+      <div class="teacher-subject">Ingliz tili · IELTS</div>
+      <div class="teacher-bio">CELTA sertifikati. 8 yillik tajriba. 300+ talabani IELTS 7.0+ darajasiga yetkazgan.</div>
+    </div>
+    <div class="teacher-card reveal">
+      <div class="teacher-avatar">👨‍💻</div>
+      <div class="teacher-name">Jasur Toshmatov</div>
+      <div class="teacher-subject">Matematika · Fizika</div>
+      <div class="teacher-bio">NUUz magistri. Xalqaro olimpiada g'olibi. 6 yillik pedagog tajribasi.</div>
+    </div>
+    <div class="teacher-card reveal">
+      <div class="teacher-avatar">👩‍💼</div>
+      <div class="teacher-name">Feruza Mirzayeva</div>
+      <div class="teacher-subject">Web Dasturlash</div>
+      <div class="teacher-bio">Full-stack dasturchi. Google sertifikatlangan. 5 yillik o'qituvchilik tajribasi.</div>
+    </div>
+    <div class="teacher-card reveal">
+      <div class="teacher-avatar">👨‍🎨</div>
+      <div class="teacher-name">Sherzod Hamidov</div>
+      <div class="teacher-subject">Grafik Dizayn · UI/UX</div>
+      <div class="teacher-bio">Adobe Certified Expert. 50+ dizayn loyihasi. Figma ustasi va mentor.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="jadval">
+  <span class="section-label">Dars vaqtlari</span>
+  <h2 class="section-title">Haftalik jadval</h2>
+  <p class="section-desc">Sizga qulay vaqtni tanlang</p>
+  <div class="schedule-grid">
+    <div class="schedule-day reveal">
+      <div class="day-header">Dushanba — Chorshanba <span class="day-count">4 ta</span></div>
+      <div class="schedule-item"><div class="sched-time">09:00–11:00</div><div><div class="sched-course">Ingliz tili (Beginner)</div><div class="sched-room">🏫 Xona 101</div></div></div>
+      <div class="schedule-item"><div class="sched-time">11:00–13:00</div><div><div class="sched-course">Matematika (10-sinf)</div><div class="sched-room">🏫 Xona 203</div></div></div>
+      <div class="schedule-item"><div class="sched-time">15:00–17:00</div><div><div class="sched-course">IELTS Intensive</div><div class="sched-room">🏫 Xona 105</div></div></div>
+      <div class="schedule-item"><div class="sched-time">18:00–20:00</div><div><div class="sched-course">Web Dasturlash</div><div class="sched-room">💻 Lab 301</div></div></div>
+    </div>
+    <div class="schedule-day reveal">
+      <div class="day-header" style="background:var(--rust)">Seshanba — Payshanba <span class="day-count">4 ta</span></div>
+      <div class="schedule-item"><div class="sched-time">09:00–11:00</div><div><div class="sched-course">Ingliz tili (Intermediate)</div><div class="sched-room">🏫 Xona 102</div></div></div>
+      <div class="schedule-item"><div class="sched-time">13:00–15:00</div><div><div class="sched-course">Fizika (11-sinf)</div><div class="sched-room">🏫 Xona 205</div></div></div>
+      <div class="schedule-item"><div class="sched-time">16:00–18:00</div><div><div class="sched-course">Grafik Dizayn</div><div class="sched-room">💻 Lab 302</div></div></div>
+      <div class="schedule-item"><div class="sched-time">18:00–20:00</div><div><div class="sched-course">TOEFL Tayyorgarlik</div><div class="sched-room">🏫 Xona 106</div></div></div>
+    </div>
+    <div class="schedule-day reveal">
+      <div class="day-header" style="background:var(--sage)">Shanba — Yakshanba <span class="day-count">3 ta</span></div>
+      <div class="schedule-item"><div class="sched-time">10:00–12:00</div><div><div class="sched-course">Matematika (DTM)</div><div class="sched-room">🏫 Xona 201</div></div></div>
+      <div class="schedule-item"><div class="sched-time">12:00–14:00</div><div><div class="sched-course">Ingliz tili (Advanced)</div><div class="sched-room">🏫 Xona 103</div></div></div>
+      <div class="schedule-item"><div class="sched-time">15:00–17:00</div><div><div class="sched-course">Web Dasturlash (Amaliy)</div><div class="sched-room">💻 Lab 301</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="aloqa">
+  <span class="section-label">Bog'lanish</span>
+  <h2 class="section-title">Biz bilan aloqa</h2>
+  <p class="section-desc">Savollaringiz bormi? Yoki darhol ro'yxatdan o'tmoqchimisiz? Biz 7/24 tayyormiz.</p>
+
+  <div class="contact-layout">
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ismingiz</label>
+          <input type="text" placeholder="Ism Familiya"/>
+        </div>
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="tel" placeholder="+998 90 000 00 00"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Kurs tanlang</label>
+        <select>
+          <option value="">— Kurs —</option>
+          <option>Ingliz tili</option>
+          <option>IELTS / TOEFL</option>
+          <option>Matematika</option>
+          <option>Fizika</option>
+          <option>Web Dasturlash</option>
+          <option>Grafik Dizayn</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Xabar (ixtiyoriy)</label>
+        <textarea placeholder="Savollaringiz yoki qo'shimcha ma'lumot..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="handleSubmit(event)">Yuborish →</button>
+      <div id="successMsg" style="display:none; color:#6fcf97; font-size:.9rem; margin-top:.5rem;">
+        ✅ Xabaringiz qabul qilindi! Tez orada siz bilan bog'lanamiz.
+      </div>
+    </div>
+
+    <div class="contact-info">
+      <div class="contact-item reveal">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Manzil</div>
+          <div class="contact-value">Chilonzor tumani, 14-kvartal</div>
+          <div class="contact-sub">Toshkent, Uzbekistan</div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Telefon</div>
+          <div class="contact-value">+998 71 234 56 78</div>
+          <div class="contact-sub">+998 90 987 65 43 (WhatsApp)</div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Ish vaqti</div>
+          <div class="contact-value">Du-Shanba: 08:00 – 21:00</div>
+          <div class="contact-sub">Yakshanba: 09:00 – 18:00</div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">info@zafaracademy.uz</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="contact-label" style="color:rgba(255,255,255,.4)">Ijtimoiy tarmoqlar</div>
+        <div class="social-links">
+          <a href="#" class="social-btn">📱</a>
+          <a href="#" class="social-btn">📷</a>
+          <a href="#" class="social-btn">💬</a>
+          <a href="#" class="social-btn">🎥</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo" style="color:#fff">Zafar<span>Academy</span></a>
+  <p>© 2025 ZafarAcademy. Barcha huquqlar himoyalangan.</p>
+  <p style="font-size:.78rem; color:rgba(255,255,255,.2)">Toshkent · O'zbekiston</p>
+</footer>
+
+<script>
+  // Navbar scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.mob-link').forEach(l =>
+    l.addEventListener('click', () => mobileMenu.classList.remove('open'))
+  );
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 5000);
+  }
+</script>
+</body>
+</html>
